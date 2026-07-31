@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - ฉนันชา มีสำราญ (Awa)</title>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-main: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F4F4F5;
+            --text-primary: #09090B;
+            --text-muted: #71717A;
+            --accent-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --border-light: #E4E4E7;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Modern Glassmorphism Nav */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-light);
+            border-radius: 99px;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        nav .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: var(--accent-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: 160px;
+            padding-bottom: 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-img-box {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #E2E8F0;
+            aspect-ratio: 4/5;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background-color: #EFF6FF;
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 99px;
+            margin-bottom: 16px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            color: var(--accent-navy);
+            margin-bottom: 12px;
+        }
+
+        .hero-text p.sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        .hero-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 99px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .contact-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Minimal Section Title */
+        .section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-navy);
+            letter-spacing: -0.5px;
+        }
+
+        /* Personal Info Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-navy);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 12px 20px;
+            font-size: 0.95rem;
+        }
+
+        .info-grid .label {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .info-grid .value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: var(--bg-subtle);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 0.9rem;
+            color: var(--accent-navy);
+            font-weight: 500;
+        }
+
+        /* Minimal Timeline */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .timeline-card:hover {
+            border-color: #CBD5E1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+
+        .timeline-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-navy);
+            margin-bottom: 4px;
+        }
+
+        .timeline-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-meta {
+            text-align: right;
+        }
+
+        .gpa-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--bg-subtle);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-navy);
+        }
+
+        /* Activity Grid Minimal */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .activity-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+        }
+
+        .activity-img {
+            aspect-ratio: 16/10;
+            background: #E2E8F0;
+            overflow: hidden;
+        }
+
+        .activity-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .activity-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .activity-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-blue);
+        }
+
+        .activity-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-navy);
+            line-height: 1.4;
+        }
+
+        .activity-content p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 868px) {
+            .hero-grid, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .activities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            nav ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .timeline-meta {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal Floating Navbar -->
+    <nav>
+        <div class="brand">
+            <i data-lucide="sparkles" size="18"></i>
+            <span>PORTFOLIO</span>
+        </div>
+        <ul>
+            <li><a href="#about">เกี่ยวกับ</a></li>
+            <li><a href="#education">การศึกษา</a></li>
+            <li><a href="#experience">ประสบการณ์</a></li>
+            <li><a href="#activities">กิจกรรม</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-img-box">
+                    <!-- รูปโปรไฟล์หลักของคุณ -->
+                    <img src="image_19.png" alt="ฉนันชา มีสำราญ Profile">
+                </div>
+                <div class="hero-text">
+                    <div class="badge-pill">
+                        <i data-lucide="utensils" size="14"></i> Food Business Management
+                    </div>
+                    <h1>ฉนันชา มีสำราญ</h1>
+                    <p class="sub">นิสิตคณะการจัดการธุรกิจอาหาร สถาบันการจัดการปัญญาภิวัฒน์ มีความหลงใหลในด้านเครื่องดื่ม เบเกอรี่ และการบริหารจัดการธุรกิจอาหาร</p>
+                    
+                    <div class="hero-contacts">
+                        <a href="tel:0943253163" class="contact-btn">
+                            <i data-lucide="phone" size="16"></i> 094-325-3163
+                        </a>
+                        <a href="mailto:Chanancha2547@gmail.com" class="contact-btn">
+                            <i data-lucide="mail" size="16"></i> Chanancha2547@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Info Section -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <h2>ข้อมูลส่วนตัว & ทักษะ</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i data-lucide="user-check" size="20"></i></div>
+                        <h3>Personal Profile</h3>
+                    </div>
+                    <div class="info-grid">
+                        <span class="label">ชื่อ-นามสกุล:</span>
+                        <span class="value">นางสาวฉนันชา มีสำราญ (ไอว่า)</span>
+
+                        <span class="label">วันเกิด:</span>
+                        <span class="value">17 ตุลาคม 2547 (21 ปี)</span>
+
+                        <span class="label">สัญชาติ/ศาสนา:</span>
+                        <span class="value">ไทย / พุทธ</span>
+
+                        <span class="label">แผนการเรียน:</span>
+                        <span class="value">การจัดการธุรกิจอาหาร</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i data-lucide="award" size="20"></i></div>
+                        <h3>Skills & Strengths</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="tag">☕ ทำเครื่องดื่ม & เบเกอรี่</span>
+                        <span class="tag">🤝 การสื่อสารและประสานงาน</span>
+                        <span class="tag">⚡ การปรับตัวและเรียนรู้ไว</span>
+                        <span class="tag">🧩 การแก้ไขปัญหาเฉพาะหน้า</span>
+                        <span class="tag">📊 การจัดการงานบริการ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <div class="section-header">
+                <h2>ประวัติการศึกษา</h2>
+            </div>
+            <div class="timeline-list">
+                <div class="timeline-card">
+                    <div class="timeline-info">
+                        <h4>สถาบันการจัดการปัญญาภิวัฒน์</h4>
+                        <p>ปริญญาตรี คณะการจัดการธุรกิจอาหาร (สาขาการจัดการธุรกิจอาหาร)</p>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="gpa-badge">GPAX 3.79</div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">คาดว่าจะจบ ปี 2570</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="timeline-info">
+                        <h4>โรงเรียนบางบัวทอง</h4>
+                        <p>ระดับมัธยมศึกษาตอนปลาย</p>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="gpa-badge">GPAX 3.59</div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">สำเร็จการศึกษา ปี 2563</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="timeline-info">
+                        <h4>โรงเรียนบางบัวทอง</h4>
+                        <p>ระดับมัธยมศึกษาตอนต้น</p>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="gpa-badge">GPAX 3.23</div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">สำเร็จการศึกษา ปี 2560</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div class="section-header">
+                <h2>ประสบการณ์การทำงาน</h2>
+            </div>
+            <div class="timeline-list">
+                <div class="timeline-card">
+                    <div class="timeline-info">
+                        <h4>KUDSAN (คัดสรร)</h4>
+                        <p>ฝึกงานตำแหน่งพนักงานร้านค้า | สาขานนทบุรี ซ.8 เลี่ยงเมืองนนท์</p>
+                    </div>
+                    <div class="timeline-meta">
+                        <span class="gpa-badge">ปี 2 - ปี 4</span>
+                    </div>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="timeline-info">
+                        <h4>7-Eleven</h4>
+                        <p>ฝึกงานตำแหน่งพนักงานหน้าร้าน | สาขาบางใหญ่ซิตี้ จุด 3</p>
+                    </div>
+                    <div class="timeline-meta">
+                        <span class="gpa-badge">ชั้นปีที่ 1</span>
+                    </div>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="timeline-info">
+                        <h4>จางเลี่ยงหม่าล่าทั่ง (Zhangliang Malatang)</h4>
+                        <p>พนักงาน Part-time (หลังเลิกเรียน) | สาขารัตนาธิเบศก์</p>
+                    </div>
+                    <div class="timeline-meta">
+                        <span class="gpa-badge">Part-time</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="section">
+            <div class="section-header">
+                <h2>กิจกรรมและผลงาน</h2>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-item">
+                    <div class="activity-img">
+                        <!-- รูปกิจกรรม CONOVATIVE AWARD -->
+                        <img src="image_23.png" alt="CONOVATIVE AWARD 2026">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">INNOVATION</span>
+                        <h4>CONOVATIVE AWARD 2026</h4>
+                        <p>ตัวแทนเข้าแข่งขันนำเสนอผลงาน "EDAMAME DELIGHT" บิสกิตทูเล่ถั่วแระแผ่นบางโปรตีนสูง</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-img">
+                        <!-- รูปกิจกรรม FBM INNOVATION -->
+                        <img src="image_21.png" alt="FBM INNOVATION CONTEST">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">CONTEST</span>
+                        <h4>FBM INNOVATION CONTEST</h4>
+                        <p>เข้าร่วมการประกวดแข่งขันนวัตกรรมของคณะการจัดการธุรกิจอาหาร</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-img">
+                        <!-- รูปกิจกรรม ฝ่ายบริหารงานรับน้อง -->
+                        <img src="image_25.png" alt="ฝ่ายบริหารงานรับน้อง คณะ FDM">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">LEADERSHIP</span>
+                        <h4>ฝ่ายบริหารงานรับน้อง คณะ FDM</h4>
+                        <p>คุมงานกิจกรรมรับน้อง (วันย่อย) และรับหน้าที่กล่าวเปิดงานรับน้องประจำคณะ</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-img">
+                        <!-- รูปกิจกรรม แนะแนว PIM SMART -->
+                        <img src="image_20.png" alt="ตัวแทนแนะแนวโครงการ PIM SMART">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">AMBASSADOR</span>
+                        <h4>ตัวแทนแนะแนว PIM SMART</h4>
+                        <p>เป็นตัวแทนแนะแนวการศึกษาต่อน้องๆ มัธยมศึกษาในโรงเรียนต่างๆ</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-img">
+                        <!-- รูปกิจกรรม จิตอาสาวันเด็ก -->
+                        <img src="image_22.png" alt="กิจกรรมจิตอาสาวันเด็ก มอบของขวัญแก่เด็กพิการ">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">VOLUNTEER</span>
+                        <h4>จิตอาสาวันเด็ก (PIM SMART)</h4>
+                        <p>ทำกิจกรรมจิตอาสาวันเด็กมอบของขวัญและขนมปัญญา คาเฟ่ แก่เด็กพิการ</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-img">
+                        <!-- รูปกิจกรรม ค่ายผู้นำ FDM -->
+                        <img src="image_24.png" alt="ค่ายผู้นำนักศึกษา FDM">
+                    </div>
+                    <div class="activity-content">
+                        <span class="activity-tag">CAMP</span>
+                        <h4>ค่ายผู้นำนักศึกษา FDM</h4>
+                        <p>เข้าร่วมค่ายพัฒนาทักษะการเป็นผู้นำและการทำงานร่วมกันเป็นทีมของคณะ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p style="font-weight: 600; color: var(--accent-navy); margin-bottom: 8px;">THANK YOU</p>
+            <p>© Chanancha Meesamran — Designed with Modern Minimalist Style</p>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
